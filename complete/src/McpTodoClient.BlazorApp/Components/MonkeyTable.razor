@@ -1,0 +1,52 @@
+@page "/monkeys"
+
+<h3>Monkey List</h3>
+
+@if (monkeys == null)
+{
+    <p>Loading...</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>Age</th>
+                <th>Species</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var monkey in monkeys)
+            {
+                <tr>
+                    <td>@monkey.Id</td>
+                    <td>@monkey.Name</td>
+                    <td>@monkey.Age</td>
+                    <td>@monkey.Species</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    private List<Monkey>? monkeys;
+
+    protected override async Task OnInitializedAsync()
+    {
+        monkeys = await Http.GetFromJsonAsync<List<Monkey>>("api/monkeys");
+    }
+
+    [Inject]
+    private HttpClient Http { get; set; } = default!;
+
+    private class Monkey
+    {
+        public int Id { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public int Age { get; set; }
+        public string Species { get; set; } = string.Empty;
+    }
+}
